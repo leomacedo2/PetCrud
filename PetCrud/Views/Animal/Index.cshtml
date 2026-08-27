@@ -1,0 +1,45 @@
+@model IEnumerable<PetCrud.Models.Animal>
+
+@{
+    ViewData["Title"] = "Animais";
+}
+
+<div style="text-align:center">
+    <!-- Adicionamos a classe page-title aqui -->
+    <h1 class="page-title">Cadastro de Animais</h1>
+</div>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create"> + Novo Animal</a>
+</p>
+
+<!-- Envolvemos a tabela com a nossa nova classe table-container -->
+<div class="table-container">
+    <table class="table table-borderless">
+        <!-- Adicionado table-borderless para tirar as bordas padrão do bootstrap -->
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Nome)</th>
+                <th>@Html.DisplayNameFor(model => model.Idade)</th>
+                <th>@Html.DisplayNameFor(model => model.Raca)</th>
+                <th style="text-align: center;">Ações</th> <!-- Título para a coluna de botões -->
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(model => item.Nome)</td>
+                    <td>@Html.DisplayFor(model => item.Idade)</td>
+                    <td>@Html.DisplayFor(model => item.Raca)</td>
+                    <td style="text-align: center;">
+                        <!-- btn-sm para deixar os botões menores e mais proporcionais na tabela -->
+                        <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@item.IdAnimal">Editar</a>
+                        <a class="btn btn-info btn-sm text-white" asp-action="Details" asp-route-id="@item.IdAnimal">Detalhes</a>
+                        <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.IdAnimal">Excluir</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

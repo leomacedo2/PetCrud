@@ -1,0 +1,68 @@
+@model IEnumerable<PetCrud.Models.Veterinario>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div style="text-align:center">
+    <h1 class="page-title">Cadastro de Veterinário</h1>
+</div>
+
+<p>
+    <a class="btn btn-primary" asp-action="Create">+ Novo Veterinário</a>
+</p>
+
+
+<!-- Envolvemos a tabela com a nossa nova classe table-container -->
+<div class="table-container">
+    <table class="table table-borderless">
+        <!-- Adicionado table-borderless para tirar as bordas padrão do bootstrap -->
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Nome)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.CRMV)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Especialidade)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Telefone)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.sexo)
+                </th>
+                <th style="text-align: center;">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(model => item.Nome)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.CRMV)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.Especialidade)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.Telefone)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(model => item.sexo)
+                    </td>
+                    <td style="text-align: center;">
+                        <a class="btn btn-warning btn-sm" asp-action="Edit" asp-route-id="@item.IdVeterinario">Editar</a>
+                        <a class="btn btn-info btn-sm text-white" asp-action="Details" asp-route-id="@item.IdVeterinario">Detalhes</a>
+                        <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.IdVeterinario">Excluir</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>  

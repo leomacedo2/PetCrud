@@ -1,0 +1,77 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  background-color:azure;
+}
+
+/* =========================================
+   ESTILIZAÇÃO DE TABELAS (ESTILO DASHBOARD)
+   ========================================= */
+
+/* Cria um "quadro" branco em volta da tabela com uma sombra suave */
+.table-container {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    margin-top: 15px;
+}
+
+/* Estiliza o cabeçalho da tabela com a cor azul (combinando com seus botões) */
+.table thead th {
+    background-color: #258cfb;
+    color: white;
+    border-bottom: none;
+    padding: 12px 15px;
+    font-weight: 600;
+}
+
+    /* Arredonda as pontas superiores do cabeçalho para ficar moderno */
+    .table thead th:first-child {
+        border-top-left-radius: 8px;
+    }
+
+    .table thead th:last-child {
+        border-top-right-radius: 8px;
+    }
+
+/* Melhora o espaçamento das células e alinha o texto ao centro verticalmente */
+.table td, .table th {
+    vertical-align: middle;
+    padding: 12px 15px;
+    border-bottom: 1px solid #f0f0f0; /* Linha divisória bem suave */
+}
+
+/* Efeito de "Zebra" e Hover: Quando passar o mouse, a linha fica com um azul bem clarinho */
+.table tbody tr:hover {
+    background-color: #f4f9ff;
+    transition: background-color 0.3s ease;
+}
+
+/* Deixa o título da página mais elegante */
+.page-title {
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #258cfb;
+    display: inline-block;
+    padding-bottom: 5px;
+}
