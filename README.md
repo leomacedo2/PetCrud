@@ -77,7 +77,7 @@ namespace PetCrud.Models
 
 1. Clone este repositório:
    ```bash
-   git clone https://github.com/leomacedo2/NOME_DO_SEU_REPOSITORIO.git
+   git clone https://github.com/leomacedo2/PetCrud.git
    ```
 2. Abra a solução no **Visual Studio** ou navegue até a pasta do projeto via terminal.
 3. Restaure os pacotes NuGet e atualize o banco de dados (Entity Framework):
